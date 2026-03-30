@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Wheel</title>
+<style>
+body {
+  text-align: center;
+  background: #111;
+  color: white;
+  font-family: Arial;
+}
+
+#wheel {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 8px solid white;
+  margin: 50px auto;
+  background: conic-gradient(
+    red 0% 25%,
+    blue 25% 50%,
+    green 50% 75%,
+    yellow 75% 100%
+  );
+  transition: transform 4s ease-out;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎡 Колесо</h2>
+
+<div id="wheel"></div>
+
+<button onclick="spin()">Крутить</button>
+
+<script>
+let names = ["Ali", "Omar", "Sara", "John"];
+
+function spin() {
+  let deg = Math.floor(3000 + Math.random() * 1000);
+  document.getElementById("wheel").style.transform =
+    "rotate(" + deg + "deg)";
+
+  let winner = names[Math.floor(Math.random() * names.length)];
+
+  setTimeout(() => {
+    alert("Победитель: " + winner);
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
